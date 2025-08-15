@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "IG Feed Eradicator",
+  "version": "1.1",
+  "description": "Hide Instagram feed posts by keywords, whitelist accounts and replace feed with a friendly message.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "action": {
+    "default_title": "IG Eradicator"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

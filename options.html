@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>IG Eradicator — Settings</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 18px; max-width: 780px; margin: 0 auto; }
+    label { font-weight: 600; display:block; margin-top: 12px; }
+    textarea, input[type="text"] { width: 100%; padding:8px; font-size:14px; box-sizing: border-box; margin-top:6px; }
+    button { margin-top: 12px; padding:8px 12px; font-size:14px; cursor:pointer; }
+    .hint { color:#555; font-size:13px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <h2>IG Feed Eradicator — Settings</h2>
+
+  <label>Blocked keywords (one per line — posts containing any will be hidden):</label>
+  <textarea id="blocked" rows="6" placeholder="politics\nviolence\ndrama"></textarea>
+
+  <label>Whitelist usernames (one per line — exact Instagram username):</label>
+  <textarea id="whitelist" rows="4" placeholder="friendname\nfav_creator"></textarea>
+
+  <label>Replacement message (shown when most posts are hidden):</label>
+  <input id="replacement" type="text" placeholder="You've eradicated your feed. Go outside!" />
+
+  <label>
+    <input id="enabled" type="checkbox" /> Enable Eradicator
+  </label>
+
+  <label>Hide threshold (0-1) — fraction of first posts hidden to show replacement:</label>
+  <input id="threshold" type="text" placeholder="0.6" />
+
+  <div style="margin-top: 10px;">
+    <button id="save">Save settings</button>
+    <button id="test">Test reload on open IG tab</button>
+  </div>
+
+  <p class="hint">After saving, open Instagram (or reload the page) for changes to apply. Test button will tell the extension to reprocess currently open IG tabs.</p>
+
+  <!-- ✅ Load JS from external file -->
+  <script src="script.js"></script>
+</body>
+</html>
